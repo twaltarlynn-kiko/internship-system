@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
+from django.db.models import Q
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 
@@ -68,9 +69,19 @@ def dashboard(request):
     elif role == ROLE_ADMIN:
         context["user_count"] = CustomUser.objects.count()
         context["request_count"] = InternshipRequest.objects.count()
+        # superusers count as Admin even when not placed in the Admin group
         context["group_counts"] = [
             (name, CustomUser.objects.filter(groups__name=name).count())
-            for name in ROLE_NAMES
+            for name in (ROLE_STUDENT, ROLE_LECTURER)
+        ] + [
+            (
+                ROLE_ADMIN,
+                CustomUser.objects.filter(
+                    Q(groups__name=ROLE_ADMIN) | Q(is_superuser=True)
+                )
+                .distinct()
+                .count(),
+            )
         ]
     return render(request, "accounts/dashboard.html", context)
 

@@ -7,7 +7,13 @@ All demo accounts use the password  Demo@12345  (local development only).
 from django.contrib.auth.models import Group
 from django.core.management.base import BaseCommand
 
-from accounts.models import ROLE_LECTURER, ROLE_NAMES, ROLE_STUDENT, CustomUser
+from accounts.models import (
+    ROLE_ADMIN,
+    ROLE_LECTURER,
+    ROLE_NAMES,
+    ROLE_STUDENT,
+    CustomUser,
+)
 from internships.models import InternshipRequest
 
 PASSWORD = "Demo@12345"
@@ -57,10 +63,12 @@ class Command(BaseCommand):
             lecturer.save()
         lecturer.groups.add(Group.objects.get(name=ROLE_LECTURER))
 
-        if not CustomUser.objects.filter(username="admin1").exists():
-            CustomUser.objects.create_superuser(
+        admin_user = CustomUser.objects.filter(username="admin1").first()
+        if admin_user is None:
+            admin_user = CustomUser.objects.create_superuser(
                 "admin1", "admin1@example.com", PASSWORD
             )
+        admin_user.groups.add(Group.objects.get(name=ROLE_ADMIN))
 
         if not InternshipRequest.objects.exists():
             InternshipRequest.objects.create(

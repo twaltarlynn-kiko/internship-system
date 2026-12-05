@@ -16,7 +16,6 @@ class CustomUserAdmin(UserAdmin):
         "is_staff",
         "is_superuser",
     )
-    list_filter = UserAdmin.list_filter + ("groups",)
     search_fields = ("username", "email", "student_id", "faculty")
 
     fieldsets = UserAdmin.fieldsets + (
