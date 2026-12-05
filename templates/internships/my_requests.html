@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}My Internship Requests{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>My Internship Requests</h1>
+  {% if requests %}
+    <table>
+      <tr><th>Company</th><th>Position</th><th>Submitted</th><th>Status</th></tr>
+      {% for r in requests %}
+        <tr>
+          <td>{{ r.company_name }}</td>
+          <td>{{ r.position }}</td>
+          <td>{{ r.created_at|date:"d M Y H:i" }}</td>
+          <td><span class="badge badge-{{ r.status }}">{{ r.get_status_display }}</span></td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>You have not submitted any request yet.</p>
+  {% endif %}
+  <p><a class="btn" href="{% url 'request_create' %}">Submit new request</a></p>
+</div>
+{% endblock %}

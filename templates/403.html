@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}403 Forbidden{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>403 Forbidden</h1>
+  <p>Access denied. Your account does not have the role required to open this page.</p>
+  {% if user.is_authenticated %}
+    <p class="muted">Signed in as <strong>{{ user.username }}</strong> ({{ user.role }}).</p>
+    <a class="btn" href="{% url 'dashboard' %}">Back to dashboard</a>
+  {% else %}
+    <a class="btn" href="{% url 'login' %}">Log in</a>
+  {% endif %}
+</div>
+{% endblock %}

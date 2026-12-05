@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>My Profile</h1>
+  <table>
+    <tr><th style="width:30%">Username</th><td>{{ profile_user.username }}</td></tr>
+    <tr><th>Email</th><td>{{ profile_user.email|default:"-" }}</td></tr>
+    <tr><th>Student ID</th><td>{{ profile_user.student_id|default:"-" }}</td></tr>
+    <tr><th>Faculty</th><td>{{ profile_user.faculty|default:"-" }}</td></tr>
+    <tr><th>Assigned role</th><td><span class="role">{{ profile_user.role }}</span></td></tr>
+  </table>
+</div>
+{% endblock %}

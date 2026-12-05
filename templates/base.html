@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Smart Internship Management System{% endblock %}</title>
+  <style>
+    :root { --navy:#1f2a44; --blue:#2f6fed; --grey:#f4f6fa; --line:#dde2ec; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Segoe UI, Arial, sans-serif; background:var(--grey); color:#222; }
+    nav { background:var(--navy); color:#fff; padding:12px 24px; display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
+    nav a { color:#dbe4ff; text-decoration:none; font-size:15px; }
+    nav a:hover { color:#fff; text-decoration:underline; }
+    nav .brand { font-weight:700; color:#fff; font-size:17px; margin-right:12px; }
+    nav .spacer { flex:1; }
+    main { max-width:960px; margin:28px auto; padding:0 20px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 24px; margin-bottom:18px; }
+    h1 { margin-top:0; color:var(--navy); font-size:26px; }
+    h2 { color:var(--navy); font-size:19px; margin-top:0; }
+    table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+    th { background:var(--grey); }
+    form p { margin:10px 0; }
+    form label { display:block; font-weight:600; margin-bottom:4px; }
+    input[type=text], input[type=email], input[type=password] { width:100%; max-width:420px; padding:8px 10px; border:1px solid #b9c1d3; border-radius:6px; }
+    .btn { display:inline-block; background:var(--blue); color:#fff; border:0; border-radius:6px; padding:8px 16px; cursor:pointer; text-decoration:none; font-size:14.5px; }
+    .btn-green { background:#1f9d55; } .btn-red { background:#d64545; }
+    .msg { padding:10px 14px; border-radius:6px; margin-bottom:12px; }
+    .msg.success { background:#e3f6ea; color:#166534; } .msg.error { background:#fde8e8; color:#991b1b; }
+    .msg.info { background:#e6efff; color:#1e3a8a; } .msg.warning { background:#fff4d6; color:#7a5200; }
+    .badge { padding:2px 10px; border-radius:12px; font-size:13px; font-weight:600; }
+    .badge-PENDING { background:#fff4d6; color:#7a5200; } .badge-APPROVED { background:#e3f6ea; color:#166534; }
+    .badge-REJECTED { background:#fde8e8; color:#991b1b; }
+    .role { background:#e6efff; color:#1e3a8a; padding:2px 12px; border-radius:12px; font-weight:600; }
+    .helptext, .errorlist { font-size:13px; color:#666; } .errorlist { color:#b91c1c; padding-left:18px; }
+    .muted { color:#667; }
+  </style>
+</head>
+<body>
+<nav>
+  <span class="brand">Smart Internship System</span>
+  {% if user.is_authenticated %}
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'profile' %}">Profile</a>
+    {% if user.role == "Student" %}
+      <a href="{% url 'request_create' %}">New Request</a>
+      <a href="{% url 'my_requests' %}">My Requests</a>
+    {% elif user.role == "Lecturer" %}
+      <a href="{% url 'lecturer_dashboard' %}">Lecturer Area</a>
+      <a href="{% url 'review_queue' %}">Review Queue</a>
+    {% elif user.role == "Admin" %}
+      <a href="{% url 'admin_controls' %}">User Controls</a>
+      <a href="{% url 'all_requests' %}">All Requests</a>
+      <a href="/admin/">Django Admin</a>
+    {% endif %}
+    <span class="spacer"></span>
+    <span>{{ user.username }} &middot; {{ user.role }}</span>
+    <a href="{% url 'logout' %}">Logout</a>
+  {% else %}
+    <span class="spacer"></span>
+    <a href="{% url 'login' %}">Login</a>
+    <a href="{% url 'register' %}">Register</a>
+  {% endif %}
+</nav>
+<main>
+  {% for message in messages %}
+    <div class="msg {{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

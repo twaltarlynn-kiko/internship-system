@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ role }} Dashboard</h1>
+  <p>Welcome, <strong>{{ user.get_full_name|default:user.username }}</strong>
+     <span class="role">{{ role }}</span></p>
+</div>
+
+{% if role == "Student" %}
+  <div class="card">
+    <h2>My Requests</h2>
+    <p class="muted">Total submitted: {{ my_request_total }}</p>
+    {% if my_requests %}
+      <table>
+        <tr><th>Company</th><th>Position</th><th>Status</th></tr>
+        {% for r in my_requests %}
+          <tr><td>{{ r.company_name }}</td><td>{{ r.position }}</td>
+              <td><span class="badge badge-{{ r.status }}">{{ r.get_status_display }}</span></td></tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>You have not submitted any internship request yet.</p>
+    {% endif %}
+    <p><a class="btn" href="{% url 'request_create' %}">Submit new request</a>
+       <a class="btn" href="{% url 'my_requests' %}">View all</a></p>
+  </div>
+
+{% elif role == "Lecturer" %}
+  <div class="card">
+    <h2>Review Queue</h2>
+    <p class="muted">Pending requests: {{ pending_count }}</p>
+    {% if review_queue %}
+      <table>
+        <tr><th>Student</th><th>Company</th><th>Position</th></tr>
+        {% for r in review_queue %}
+          <tr><td>{{ r.student.username }}</td><td>{{ r.company_name }}</td><td>{{ r.position }}</td></tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No requests are waiting for review.</p>
+    {% endif %}
+    <p><a class="btn" href="{% url 'review_queue' %}">Open review queue</a></p>
+  </div>
+
+{% elif role == "Admin" %}
+  <div class="card">
+    <h2>User Controls</h2>
+    <table>
+      <tr><th>Total users</th><td>{{ user_count }}</td></tr>
+      <tr><th>Total internship requests</th><td>{{ request_count }}</td></tr>
+      {% for name, count in group_counts %}
+        <tr><th>{{ name }} accounts</th><td>{{ count }}</td></tr>
+      {% endfor %}
+    </table>
+    <p><a class="btn" href="{% url 'admin_controls' %}">Manage users</a>
+       <a class="btn" href="{% url 'all_requests' %}">Monitor all requests</a>
+       <a class="btn" href="/admin/">Django Admin</a></p>
+  </div>
+
+{% else %}
+  <div class="card">
+    <p>No role has been assigned to your account yet. Please contact an administrator.</p>
+  </div>
+{% endif %}
+{% endblock %}

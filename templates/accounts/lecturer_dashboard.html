@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Lecturer Area{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Lecturer Area</h1>
+  <p>Only users in the <strong>Lecturer</strong> group can see this page.
+     Pending requests: <strong>{{ pending_count }}</strong></p>
+  <p><a class="btn" href="{% url 'review_queue' %}">Go to review queue</a></p>
+</div>
+{% endblock %}

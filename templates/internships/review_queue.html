@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Review Queue{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Review Queue</h1>
+  {% if pending %}
+    <table>
+      <tr><th>Student</th><th>Company</th><th>Position</th><th>Decision</th></tr>
+      {% for r in pending %}
+        <tr>
+          <td>{{ r.student.username }}</td>
+          <td>{{ r.company_name }}</td>
+          <td>{{ r.position }}</td>
+          <td>
+            <form method="post" action="{% url 'request_decide' r.pk %}" style="display:inline">
+              {% csrf_token %}
+              <button class="btn btn-green" type="submit" name="action" value="approve">Approve</button>
+              <button class="btn btn-red" type="submit" name="action" value="reject">Reject</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No requests are waiting for review.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Recent decisions</h2>
+  {% if decided %}
+    <table>
+      <tr><th>Student</th><th>Company</th><th>Position</th><th>Status</th><th>Reviewed by</th></tr>
+      {% for r in decided %}
+        <tr>
+          <td>{{ r.student.username }}</td>
+          <td>{{ r.company_name }}</td>
+          <td>{{ r.position }}</td>
+          <td><span class="badge badge-{{ r.status }}">{{ r.get_status_display }}</span></td>
+          <td>{{ r.reviewed_by.username|default:"-" }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No decisions yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

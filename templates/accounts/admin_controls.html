@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}User Controls{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Admin: User Controls</h1>
+  <p class="muted">Roles are managed through Django Groups in the
+     <a href="/admin/accounts/customuser/">Django Admin</a>.</p>
+  <table>
+    <tr><th>Username</th><th>Email</th><th>Student ID</th><th>Faculty</th><th>Role</th></tr>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email|default:"-" }}</td>
+        <td>{{ u.student_id|default:"-" }}</td>
+        <td>{{ u.faculty|default:"-" }}</td>
+        <td><span class="role">{{ u.role }}</span></td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
